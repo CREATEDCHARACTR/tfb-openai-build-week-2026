@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,7 +12,7 @@ ROOT = HERE.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from contest_common.openai_responses import DEFAULT_MODEL, ModelContractError, ModelUnavailable, structured_response
+from contest_common.openai_responses import DEFAULT_MODEL, ModelContractError, ModelUnavailable, live_model_available, structured_response
 from contest_common.receipts import seal
 from core import SAMPLE_CLAIM, SAMPLE_EVIDENCE, SAMPLE_OUTPUT, analyze
 
@@ -44,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, (HERE / "web/app.js").read_bytes(), "text/javascript; charset=utf-8")
         if path == "/api/health":
             return self._json(200, {"op": "bee.health", "ok": True, "model": DEFAULT_MODEL,
-                                    "live_model_available": bool(os.environ.get("OPENAI_API_KEY")), "stores_claims": False})
+                                    "live_model_available": live_model_available(), "stores_claims": False})
         self._json(404, {"op": "bee.route", "ok": False, "errors": ["route_not_found"]})
 
     def do_POST(self) -> None:
@@ -91,7 +90,7 @@ def main() -> None:
         raise SystemExit("Bee Contest Edition binds loopback only.")
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(json.dumps({"op": "bee.serve", "ok": True, "url": f"http://{args.host}:{args.port}",
-                      "live_model_available": bool(os.environ.get("OPENAI_API_KEY")), "next": "open_url"}))
+                      "live_model_available": live_model_available(), "next": "open_url"}))
     server.serve_forever()
 
 

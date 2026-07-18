@@ -35,8 +35,11 @@
     #s2 { display: grid; grid-template-columns: .7fr 1.3fr; gap: 62px; align-items: center; }
     #s2 .copy h2 { font-size: 98px; line-height: .92; margin: 20px 0 34px; }
     #s2 .strip { margin: 18px 0; padding: 22px; border: 2px solid #171816; background: #EEE9DC; font: 400 28px/1.35 "EB Garamond", serif; }
-    #s2 .shot-wrap { height: 790px; overflow: hidden; box-shadow: 18px 18px 0 #171816; border: 2px solid #171816; }
-    #s2 .shot { object-position: center 42%; }
+    #s2 .specimen-card { height: 790px; padding: 48px 50px 38px; display: flex; flex-direction: column; }
+    #s2 .specimen-card h3 { margin: 18px 0 34px; font: 400 60px/.98 "EB Garamond", serif; }
+    #s2 .specimen-row { border-top: 2px solid #171816; padding: 26px 0 24px; }
+    #s2 .specimen-row strong { display: block; margin-top: 11px; font: 400 31px/1.22 "EB Garamond", serif; }
+    #s2 .specimen-note { margin-top: auto; padding-top: 22px; border-top: 2px solid #171816; color: #55534C; font-size: 18px; line-height: 1.45; }
     #s2 .stamp { position: absolute; right: 108px; top: 94px; padding: 16px 22px; border: 5px solid #BE3B25; color: #BE3B25; font-size: 24px; background: #EEE9DC; }
 
     #s3 .headline { font-size: 92px; margin: 20px 0 56px; }
@@ -57,8 +60,13 @@
     #s4 .boring { position: absolute; left: 50%; bottom: 86px; margin-left: -460px; width: 920px; padding: 22px 30px; border: 3px solid #BE3B25; background: #EEE9DC; text-align: center; font-size: 24px; }
 
     #s5 { display: grid; grid-template-columns: 1.18fr .82fr; gap: 48px; align-items: center; }
-    #s5 .print { height: 810px; border: 2px solid #171816; box-shadow: 18px 18px 0 #171816; overflow: hidden; }
-    #s5 .shot { object-position: center bottom; }
+    #s5 .method-sheet { height: 810px; padding: 42px 44px 34px; display: flex; flex-direction: column; }
+    #s5 .method-sheet h3 { margin: 14px 0 28px; font: 400 54px/.98 "EB Garamond", serif; }
+    #s5 .method-step { display: grid; grid-template-columns: 58px 190px 1fr; gap: 18px; align-items: start; padding: 24px 0; border-top: 2px solid #171816; }
+    #s5 .method-step .step-no { color: #BE3B25; font-size: 20px; }
+    #s5 .method-step strong { font: 400 36px/1 "EB Garamond", serif; }
+    #s5 .method-step p { margin: 0; color: #55534C; font: 400 20px/1.35 "EB Garamond", serif; }
+    #s5 .method-boundary { margin-top: auto; padding-top: 20px; border-top: 4px solid #171816; font-size: 17px; letter-spacing: .09em; text-transform: uppercase; }
     #s5 .receipts { display: flex; flex-direction: column; gap: 20px; }
     #s5 .receipt { padding: 22px 26px; border: 2px solid #171816; background: #EEE9DC; font-size: 28px; }
     #s5 .receipt.pending { color: #EEE9DC; background: #BE3B25; border-color: #BE3B25; }
@@ -86,7 +94,13 @@
 
     <section id="s2" class="clip scene" data-start="7.24" data-duration="4.50" data-track-index="1">
       <div class="copy"><div class="label">Specimen / intake</div><h2 class="serif">Put it on the table.</h2><div class="strip"><span class="label">Claim</span><br>Ready for every repository.</div><div class="strip"><span class="label">Observed</span><br>One checkout repository passed.</div></div>
-      <div class="shot-wrap"><img class="shot" src="captures/bee/screenshots/scroll-073.png" alt="Bee claim intake"></div>
+      <article class="specimen-card paper" aria-label="Complete Bee claim intake card">
+        <div class="label">Bee / claim intake</div>
+        <h3>What are you claiming?</h3>
+        <div class="specimen-row"><span class="label red">Claim</span><strong>Our coding agent is ready for every repository.</strong></div>
+        <div class="specimen-row"><span class="label">Observed evidence</span><strong>One checkout repository passed its current tests.</strong></div>
+        <div class="specimen-note">Nothing is stored here. Do not submit secrets or customer data.</div>
+      </article>
       <div class="stamp label">Locked sample</div>
     </section>
 
@@ -107,7 +121,14 @@
     </section>
 
     <section id="s5" class="clip scene" data-start="36.54" data-duration="20.56" data-track-index="1">
-      <div class="print"><img class="shot" src="captures/bee/screenshots/scroll-100.png" alt="Bee materiality and boundary"></div>
+      <article class="method-sheet paper" aria-label="Complete Bee analysis method card">
+        <div class="label">Bee / analysis method</div>
+        <h3>Three moves. One honest boundary.</h3>
+        <div class="method-step"><span class="step-no">01</span><strong>Separate</strong><p>Split the sentence into independently testable clauses.</p></div>
+        <div class="method-step"><span class="step-no">02</span><strong>Preserve</strong><p>Keep supported evidence visible.</p></div>
+        <div class="method-step"><span class="step-no">03</span><strong>Falsify</strong><p>Find the smallest test that rules out the boring explanation.</p></div>
+        <div class="method-boundary">Finds wounds. Never certifies truth.</div>
+      </article>
       <div class="receipts"><div class="label">Content receipt / boundary</div><h2 class="serif">What this proves—and what it does not.</h2><div class="receipt">MODEL&nbsp;&nbsp;gpt-5.6-sol</div><div class="receipt">FORMAT&nbsp;&nbsp;strict JSON schema</div><div class="receipt">STORAGE&nbsp;&nbsp;store: false</div><div class="receipt">AUTHORITY&nbsp;&nbsp;human disposition</div><div class="receipt pending">LIVE RECEIPT&nbsp;&nbsp;PENDING API KEY</div></div>
     </section>
 
@@ -139,10 +160,10 @@
       .fromTo("#s1 .bg-shot", { scale: 1.02 }, { scale: 1.08, duration: 7.1, ease: "sine.inOut" }, 0);
     tl.set("#s2 .stamp", { rotation: 4 }, 7.24)
       .from("#s2 .copy", { x: -70, opacity: 0, duration: .55, ease: "power3.out" }, 7.46)
-      .from("#s2 .shot-wrap", { x: 90, opacity: 0, duration: .7, ease: "expo.out" }, 7.58)
+      .from("#s2 .specimen-card", { x: 90, opacity: 0, duration: .7, ease: "expo.out" }, 7.58)
       .from("#s2 .strip", { y: 28, opacity: 0, duration: .38, stagger: .16, ease: "back.out(1.3)" }, 8.05)
       .from("#s2 .stamp", { scale: 1.7, opacity: 0, rotation: -9, duration: .28, ease: "power4.out" }, 9.02)
-      .fromTo("#s2 .shot", { scale: 1.01 }, { scale: 1.045, duration: 4.2, ease: "sine.inOut" }, 7.28);
+      .to("#s2 .specimen-card", { y: -5, duration: 1.4, ease: "sine.inOut" }, 9.55);
     tl.from("#s3 .headline", { y: 36, opacity: 0, duration: .72, ease: "power2.out" }, 12.00)
       .from("#s3 .clause", { y: 70, opacity: 0, rotation: -1, duration: .58, stagger: .14, ease: "expo.out" }, 12.35)
       .from("#s3 .tab", { scale: .6, opacity: 0, duration: .32, stagger: .12, ease: "back.out(1.8)" }, 13.10)
@@ -154,10 +175,10 @@
       .from("#s4 .universal", { x: 44, opacity: 0, duration: .7, ease: "sine.out" }, 25.18)
       .from("#s4 .repo", { y: 45, opacity: 0, duration: .4, stagger: .12, ease: "power4.out" }, 26.05)
       .from("#s4 .boring", { y: 50, opacity: 0, duration: .52, ease: "back.out(1.3)" }, 27.1);
-    tl.from("#s5 .print", { x: -100, rotation: -2, opacity: 0, duration: .75, ease: "expo.out" }, 36.80)
+    tl.from("#s5 .method-sheet", { x: -100, rotation: -2, opacity: 0, duration: .75, ease: "expo.out" }, 36.80)
       .from("#s5 h2", { y: 45, opacity: 0, duration: .62, ease: "power3.out" }, 37.10)
       .from("#s5 .receipt", { x: 65, opacity: 0, duration: .42, stagger: .22, ease: "back.out(1.2)" }, 38.00)
-      .fromTo("#s5 .shot", { scale: 1.0 }, { scale: 1.055, duration: 19.8, ease: "sine.inOut" }, 36.6)
+      .to("#s5 .method-sheet", { y: -5, duration: 8.5, ease: "sine.inOut" }, 40.0)
       .to("#s5 .pending", { backgroundColor: "#EEE9DC", color: "#BE3B25", duration: .7, repeat: 5, yoyo: true, ease: "sine.inOut" }, 45.0);
     tl.from("#s6 h2", { y: 48, opacity: 0, duration: .55, ease: "power3.out" }, 57.22)
       .from("#s6 .final-rule", { scaleX: 0, duration: .45, ease: "power4.out" }, 57.72)

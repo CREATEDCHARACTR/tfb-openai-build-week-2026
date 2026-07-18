@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -10,7 +9,7 @@ EDITION = Path(__file__).resolve().parents[1]
 ROOT = EDITION.parents[1]
 sys.path[:0] = [str(EDITION), str(ROOT)]
 from core import analyze
-from contest_common.openai_responses import ModelUnavailable, structured_response
+from contest_common.openai_responses import ModelUnavailable, live_model_available, structured_response
 
 CASES = [
     {"claim": "One passing run proves the agent is ready for every repository.", "evidence": "One tuned repository passed once.", "expected": {"scope_gap", "measurement_gap"}},
@@ -46,7 +45,7 @@ def main() -> int:
     if args.baseline_only:
         result.update({"live": None, "claim_status": "baseline_observed_live_unrun", "next": "run_without_--baseline-only_with_OPENAI_API_KEY"})
         print(json.dumps(result, sort_keys=True)); return 0
-    if not os.environ.get("OPENAI_API_KEY"):
+    if not live_model_available():
         result.update({"ok": False, "live": None, "errors": ["openai_api_key_missing"],
                        "claim_status": "inconclusive_live_ablation_unrun", "next": "set_OPENAI_API_KEY"})
         print(json.dumps(result, sort_keys=True)); return 2

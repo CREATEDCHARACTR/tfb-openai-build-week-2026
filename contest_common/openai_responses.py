@@ -5,11 +5,13 @@ import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 
 API_URL = "https://api.openai.com/v1/responses"
 DEFAULT_MODEL = "gpt-5.6-sol"
+LOCAL_ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 class ModelUnavailable(RuntimeError):
@@ -18,6 +20,32 @@ class ModelUnavailable(RuntimeError):
 
 class ModelContractError(RuntimeError):
     """The model returned an output that did not satisfy the public contract."""
+
+
+def get_api_key() -> str:
+    """Return the process key or the repo-local ignored key without mutating env."""
+    process_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if process_key:
+        return process_key
+    try:
+        lines = LOCAL_ENV_FILE.read_text(encoding="utf-8").splitlines()
+    except (FileNotFoundError, OSError, UnicodeError):
+        return ""
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        if name.strip() != "OPENAI_API_KEY":
+            continue
+        key = value.strip().strip("\"'")
+        if key and key != "PASTE_KEY_HERE":
+            return key
+    return ""
+
+
+def live_model_available() -> bool:
+    return bool(get_api_key())
 
 
 @dataclass(frozen=True)
@@ -78,7 +106,7 @@ def validate_schema(value: Any, schema: dict[str, Any], path: str = "$") -> None
 def structured_response(*, instructions: str, user_input: str, schema_name: str,
                         schema: dict[str, Any], model: str | None = None,
                         timeout_s: float = 90.0) -> StructuredResponse:
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    api_key = get_api_key()
     if not api_key:
         raise ModelUnavailable("openai_api_key_missing")
     selected_model = (model or DEFAULT_MODEL).strip()

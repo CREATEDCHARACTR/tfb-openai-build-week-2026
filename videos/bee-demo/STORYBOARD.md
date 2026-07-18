@@ -14,12 +14,14 @@ stamped block is the topic-change accent.
 
 | Asset | Type | Beat | Role |
 |---|---|---:|---|
-| `captures/bee/screenshots/scroll-000.png` | Product screenshot | 1, 2, 6 | Recognizable masthead and closing frame |
-| `captures/bee/screenshots/scroll-073.png` | Product screenshot | 2 | Actual claim intake surface |
-| `captures/bee/screenshots/scroll-100.png` | Product screenshot | 5 | Model-materiality and human-boundary proof |
+| `captures/bee/screenshots/scroll-000.png` | Product screenshot | 1, 6 | Recognizable masthead and closing frame |
+| Native specimen card | HTML type and rules | 2 | Complete, readable claim and evidence intake |
+| Native method card | HTML type and rules | 5 | Complete, readable Separate / Preserve / Falsify method |
 
-All three captured screenshots are used. There are no downloaded logos or image
-assets; typography, paper geometry, rules, and the screenshots carry the film.
+The product masthead capture establishes identity. Required interface content is
+rebuilt in native video type so it remains readable at 1920×1080. There are no
+downloaded logos or image assets; typography, paper geometry, rules, and one
+product capture carry the film.
 
 ## Beat 1 — The overclaim (0.00–7.24s)
 
@@ -33,11 +35,13 @@ per-word kinetic emphasis. Transition: black editorial panel pushes left.
 
 ## Beat 2 — Put it on the table (7.24–11.74s)
 
-The intake screenshot fills a bordered right-hand plate while claim and evidence
-arrive as two physical paper strips on the left. A “LOCKED SAMPLE” stamp lands
-only after the form is visible. The evidence rail draws from CLAIM toward WOUND.
+The complete intake card fills a bordered right-hand plate while claim and
+evidence arrive as two physical paper strips on the left. Its title, claim,
+observed evidence, and privacy note are all visible together. A “LOCKED SAMPLE”
+stamp lands only after the full card has held cleanly.
 
-Techniques: layered screenshot crop, paper slide, stamp impact. Transition:
+Techniques: native editorial card, paper slide, stamp impact, restrained drift
+only after the full-card hero hold. Transition:
 push-slide up as the specimen is carried into analysis.
 
 ## Beat 3 — Separate / preserve / falsify (11.74–23.90s)
@@ -62,12 +66,14 @@ editorial push-slide into the product receipt.
 
 ## Beat 5 — What the receipt does not mean (36.54–57.10s)
 
-The third captured screenshot sits as a large, slightly tilted print. In front,
-four monospace chips appear in priority order: `gpt-5.6-sol`, `strict schema`,
-`store: false`, `human disposition`. A fifth red chip states `LIVE RECEIPT
-PENDING API KEY`. Nothing is hidden by the glamour shot.
+The complete three-move method card sits as a large, slightly tilted print. All
+of Separate, Preserve, and Falsify—including their explanations and the human
+boundary—remain readable together. Beside it, four monospace chips appear in
+priority order: `gpt-5.6-sol`, `strict schema`, `store: false`, `human
+disposition`. A fifth red chip states `LIVE RECEIPT PENDING API KEY`.
 
-Techniques: screenshot perspective, tabular receipt chips, status pulse.
+Techniques: native full-card hero, tabular receipt chips, status pulse, subtle
+post-read drift that never clips the card.
 Transition: slow paper crossfade to the closing masthead.
 
 ## Beat 6 — Closing (57.10–59.61s)

@@ -3,10 +3,12 @@ from __future__ import annotations
 import io
 import json
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from contest_common.openai_responses import structured_response
+from contest_common.openai_responses import get_api_key, live_model_available, structured_response
 
 
 SCHEMA = {
@@ -26,6 +28,27 @@ class FakeHTTPResponse:
 
 
 class OpenAIContractTests(unittest.TestCase):
+    def test_repo_local_ignored_env_key_is_available_without_mutating_process(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env_file = Path(temp_dir) / ".env"
+            env_file.write_text("# local only\nOPENAI_API_KEY=local-test-key\n", encoding="utf-8")
+            with patch.dict(os.environ, {}, clear=True), patch(
+                "contest_common.openai_responses.LOCAL_ENV_FILE", env_file
+            ):
+                self.assertEqual(get_api_key(), "local-test-key")
+                self.assertTrue(live_model_available())
+                self.assertNotIn("OPENAI_API_KEY", os.environ)
+
+    def test_placeholder_is_not_treated_as_a_key(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env_file = Path(temp_dir) / ".env"
+            env_file.write_text("OPENAI_API_KEY=PASTE_KEY_HERE\n", encoding="utf-8")
+            with patch.dict(os.environ, {}, clear=True), patch(
+                "contest_common.openai_responses.LOCAL_ENV_FILE", env_file
+            ):
+                self.assertEqual(get_api_key(), "")
+                self.assertFalse(live_model_available())
+
     @patch.dict(os.environ, {"OPENAI_API_KEY": "test-key", "OPENAI_MODEL": "not-a-contest-model"}, clear=False)
     def test_live_request_uses_responses_strict_schema_and_no_storage(self) -> None:
         captured = {}

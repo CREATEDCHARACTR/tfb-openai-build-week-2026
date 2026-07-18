@@ -5,9 +5,9 @@
 - Transcript: `transcript.json`
 - Storyboard: `STORYBOARD.md`
 - Final render: `renders/bee-contest-demo.mp4`
-- Duration: 59.648 seconds
+- Duration: 59.633 seconds
 - Output: H.264 1920×1080 30 fps plus AAC stereo 48 kHz
-- SHA-256: `a35917ac036a51617b015e8731c60fc6388429a6979e2e67b329e519cf9e595c`
+- SHA-256: `389263d996e48904414cb7f1cdf875feca3a5957a98da2caf27d82b515f04dad`
 
 HyperFrames 0.7.63 `check` passed. Six authored midpoint snapshots and a contact
 sheet extracted from the final MP4 were visually inspected. The video

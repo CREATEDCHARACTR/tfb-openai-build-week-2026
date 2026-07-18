@@ -56,7 +56,7 @@ environment test confirms the emitted request remains pinned to
 
 | Demo | Stream receipt | Duration | SHA-256 |
 |---|---|---:|---|
-| Bee | H.264, 1920×1080, 30 fps; AAC stereo 48 kHz | 59.648 s | `a35917ac036a51617b015e8731c60fc6388429a6979e2e67b329e519cf9e595c` |
+| Bee | H.264, 1920×1080, 30 fps; AAC stereo 48 kHz | 59.633 s | `389263d996e48904414cb7f1cdf875feca3a5957a98da2caf27d82b515f04dad` |
 | Agent Garage | H.264, 1920×1080, 30 fps; AAC stereo 48 kHz | 75.307 s | `3f4c0011b27c9ba61edc352e4cfd3dfa92a418d490b3d89bdfc3c8284bcf581b` |
 
 HyperFrames 0.7.63 `check` passed runtime and motion inspection for both

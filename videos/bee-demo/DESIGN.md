@@ -26,7 +26,9 @@ It should feel like a newspaper investigation crossed with a lab intake form.
 ## Elevation
 
 Depth comes from offset hard black shadows, 1px ink borders, paper layers, and
-cropped screenshot panels. Do not use soft SaaS shadows or glass surfaces.
+complete editorial cards. Product captures may establish atmosphere, but any
+text the audience needs must be rebuilt as native, legible type. Do not use
+soft SaaS shadows or glass surfaces.
 
 ## Components
 
@@ -44,6 +46,8 @@ cropped screenshot panels. Do not use soft SaaS shadows or glass surfaces.
 - Let one serif sentence dominate before technical evidence enters.
 - Use red only where epistemic pressure is visible.
 - Animate rules drawing, paper sliding, and editorial marks stamping.
+- Hold every complete card on screen before any camera move. Motion may follow
+  legibility; it may not substitute for it.
 
 ### Don'ts
 
@@ -51,3 +55,5 @@ cropped screenshot panels. Do not use soft SaaS shadows or glass surfaces.
 - Do not describe the output as truth, certification, or a guarantee.
 - Do not hide fixture mode or an unrun live-model gate.
 - Do not crowd the frame with decorative icons.
+- Do not crop a required label, heading, field, or method step at any point in
+  its hero reading beat.

@@ -15,12 +15,14 @@ no production database, prompts, authentication, routing, or private evidence.
 ## Judge path
 
 ```bash
-export OPENAI_API_KEY='your project key'
+cp .env.example .env
+# Put the key after OPENAI_API_KEY= in .env. The file is ignored by git.
 python3 app.py --port 8011
 ```
 
 Open `http://127.0.0.1:8011`, use the seeded example or enter a claim, and press
-**Hunt the claim**. The API key remains server-side. Inputs are sent to the
+**Hunt the claim**. A process-level `OPENAI_API_KEY` takes precedence when set;
+otherwise the app reads the ignored repository-root `.env`. The API key remains server-side. Inputs are sent to the
 OpenAI Responses API with `store: false`; this edition keeps no server-side
 history and logs no claim bodies.
 
