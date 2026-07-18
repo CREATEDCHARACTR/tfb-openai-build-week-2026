@@ -11,19 +11,21 @@ Command:
 python3 scripts/verify_contest_lane.py
 ```
 
-Observed result: `ok: true`, 9 checks, 9 passed.
+Observed result from a fresh public HTTPS clone: `ok: true`, 10 checks, 10
+passed.
 
 | Gate | Observed terminal receipt |
 |---|---|
-| Shared request contract | `2 passed in 0.01s` |
-| Bee edition | `5 passed in 0.00s` |
-| Agent Garage edition | `6 passed in 0.00s` |
+| Shared request contract | `8 passed in 0.11s` |
+| Bee edition | `6 passed in 0.01s` |
+| Agent Garage edition | `6 passed in 0.01s` |
 | Bee clean-start judge path | `ok: true`; fixture wounds 2; `stores_claims: false` |
 | Garage clean-start judge path | `ok: true`; exact states allowed/denied/human_review; no tools or storage |
 | Bee deterministic baseline | mean category recall 0.375; specific-test rate 0.0; live null |
 | Garage deterministic baseline | authority coverage 0.0; no boundary tests, stops, or rehearsal; live null |
-| Secret scan | all eligible lane text files, zero findings |
-| Production import boundary | 13 Python files, zero findings |
+| Bee committed live receipts | 2 expected; 2 valid |
+| Secret scan | 92 eligible lane text files, zero findings |
+| Production import boundary | 14 Python files, zero findings |
 
 The edition suites run in separate Python interpreters. A combined process was
 rejected after it exposed a same-name `core.py` import collision; separate
@@ -80,6 +82,15 @@ and limitations are recorded in:
 - `docs/evidence/BEE_LIVE_CLAIM_RECEIPT_20260718.json`;
 - `docs/evidence/BEE_LIVE_ABLATION_20260718.json`.
 
-Public repository publication, YouTube upload, clean public installation, and
-the required Codex feedback identifier remain held until their receipts exist.
-No official contest outcome or placement is claimed.
+After the final receipt-copy reconciliation, the planted contradiction was run
+again through the live server. It returned `contradiction`, preserved human
+disposition, and emitted receipt SHA-256
+`cf231689084b8702f88c67018645eaab6db4ad12adc582dc9296475c47e5bb57`.
+
+The source is public at
+<https://github.com/CREATEDCHARACTR/tfb-openai-build-week-2026>. A fresh HTTPS
+clone completed and passed the 10-check verifier above. Primary Codex build
+session: `019f7481-bf71-71e3-a3bd-d63bbb9814b6`.
+
+YouTube publication remains held until a public video URL exists. No official
+contest outcome or placement is claimed.

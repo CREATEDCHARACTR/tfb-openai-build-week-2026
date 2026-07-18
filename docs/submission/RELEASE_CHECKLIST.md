@@ -12,7 +12,7 @@ Deadline: 2026-07-21 5:00 PM PDT
 - [x] privacy, human authority, fixture, and limitation boundaries are visible
 - [x] live GPT-5.6 run receipt
 - [x] live ablation receipt
-- [ ] public repository and clean-install verification
+- [x] public repository and clean-install verification
 - [ ] public YouTube video URL
 - [x] primary Codex `/feedback` session ID
 - [ ] final form copy reconciled to actual receipts
@@ -23,3 +23,7 @@ Before submission, read every present-tense result claim and ask for the most
 boring explanation. Any claim that lacks a discriminating receipt must be
 downgraded to unproven or removed. Run Bee with a planted false control after
 the final text changes; a clean read without a caught control is invalid.
+
+- [x] final-copy planted contradiction replay returned `contradiction`
+- [x] human disposition boundary remained present
+- [x] content-hash receipt recorded in `BEE_LIVE_CLAIM_RECEIPT_20260718.json`

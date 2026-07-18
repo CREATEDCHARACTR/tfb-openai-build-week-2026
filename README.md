@@ -47,9 +47,10 @@ fixtures as live model output.
 python3 scripts/verify_contest_lane.py
 ```
 
-The latest local receipt is 9/9 gates passed: shared request-contract tests,
+The latest clean public-clone receipt is 10/10 gates passed: shared request-contract tests,
 edition tests in separate interpreters, clean-start judge probes, honest
-baseline ablations, secret scanning, and production-import isolation.
+baseline ablations, committed live-receipt validation, secret scanning, and
+production-import isolation.
 
 Public repository: <https://github.com/CREATEDCHARACTR/tfb-openai-build-week-2026>
 
