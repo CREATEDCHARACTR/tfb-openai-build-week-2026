@@ -10,11 +10,11 @@ Deadline: 2026-07-21 5:00 PM PDT
 - [x] explicit existing-work versus contest-period boundary exists
 - [x] audible demo is under three minutes
 - [x] privacy, human authority, fixture, and limitation boundaries are visible
-- [ ] live GPT-5.6 run receipt
-- [ ] live ablation receipt
+- [x] live GPT-5.6 run receipt
+- [x] live ablation receipt
 - [ ] public repository and clean-install verification
 - [ ] public YouTube video URL
-- [ ] primary Codex `/feedback` session ID
+- [x] primary Codex `/feedback` session ID
 - [ ] final form copy reconciled to actual receipts
 
 ## Final kill-test

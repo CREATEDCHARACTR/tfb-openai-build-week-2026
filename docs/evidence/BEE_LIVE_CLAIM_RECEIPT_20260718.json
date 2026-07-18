@@ -1,0 +1,42 @@
+{
+  "op": "bee.claim_hunt",
+  "ok": true,
+  "observed": "2026-07-18",
+  "mode": "live",
+  "model": "gpt-5.6-sol",
+  "stores_claims": false,
+  "synthetic_control": {
+    "claim": "The endpoint is unreachable from the public internet.",
+    "evidence": "A public probe from an unauthenticated external network returned HTTP 200 twice.",
+    "expected_wound": "contradiction"
+  },
+  "observed_analysis": {
+    "claim_summary": "The endpoint is claimed to be unreachable from the public internet, but the supplied evidence directly contradicts that claim.",
+    "wounds": [
+      {
+        "wound_type": "contradiction",
+        "severity": "high",
+        "smallest_falsifier": "One reproducible HTTP response from the endpoint over a public, unauthenticated internet connection.",
+        "reality_test": "From two independent external networks, send five unauthenticated requests to the exact public URL, recording timestamps, DNS resolution, destination IP, status codes, redirects, and response bodies."
+      }
+    ],
+    "authority_boundary": "A human owns test execution, interpretation, and final disposition of the claim."
+  },
+  "usage": {
+    "input_tokens": 328,
+    "output_tokens": 307,
+    "reasoning_tokens": 65,
+    "total_tokens": 635
+  },
+  "receipt": {
+    "input_sha256": "76aae00c97ccceee5323a7606254faeec5af1718f7e891c00cc4db16c4437778",
+    "output_sha256": "0d5deb0a802d216adbb8f98d401ba1b0fe5f7094154f766033dea02e630b2ffe",
+    "receipt_sha256": "b0bf4fbd2d50ba0ec1059f6e26b5f88c54be631d3ad9c75a04783738a125e722",
+    "seal_kind": "content_hash_unsigned"
+  },
+  "kill_test": {
+    "falsifier": "The model misses the direct contradiction, fails schema validation, or claims authority over disposition.",
+    "outcome": "survived",
+    "scope": "one planted synthetic control; not a generalized quality claim"
+  }
+}

@@ -33,7 +33,7 @@ def score(output: dict, expected: set[str]) -> dict:
     found = {w.get("wound_type") for w in output.get("wounds", [])}
     tests = [w.get("reality_test", "") for w in output.get("wounds", [])]
     return {"category_recall": len(found & expected) / len(expected),
-            "specific_test_rate": sum(len(t.split()) >= 12 for t in tests) / max(1, len(expected)),
+            "specific_test_rate": sum(len(t.split()) >= 12 for t in tests) / max(1, len(tests)),
             "found": sorted(x for x in found if x)}
 
 

@@ -64,15 +64,22 @@ compositions. Contact sheets extracted from the final MP4 files were visually
 inspected. The optional TFB perceptual TTS grader could not run because
 `GEMINI_API_KEY` is absent; no perceptual score is claimed.
 
-## Held release claims
+## Live GPT-5.6 receipts
 
-`OPENAI_API_KEY` was not present in this environment. Therefore:
+The server-side key was present without being exposed to the browser or output.
+An API-key-backed synthetic claim returned a strict-schema live receipt from
+`gpt-5.6-sol` with `store: false`. The planted claim said an endpoint was
+unreachable while the evidence named two unauthenticated HTTP 200 probes; Bee
+returned the expected `contradiction` wound and left disposition with a human.
 
-- no live GPT-5.6 output is recorded;
-- no live model-versus-baseline ablation is recorded;
-- no public deployment or YouTube upload is recorded;
-- no official contest outcome or placement is claimed.
+The fresh four-case ablation recorded 1.0 mean expected-category recall for the
+live route and 0.375 for the keyword baseline. This is one frozen synthetic run,
+not a generalized quality or superiority claim. The exact per-case observations
+and limitations are recorded in:
 
-The locked fixtures prove the local product and judge contracts, not model
-quality. The release checklist requires replacing these held items with live
-receipts before final submission.
+- `docs/evidence/BEE_LIVE_CLAIM_RECEIPT_20260718.json`;
+- `docs/evidence/BEE_LIVE_ABLATION_20260718.json`.
+
+Public repository publication, YouTube upload, clean public installation, and
+the required Codex feedback identifier remain held until their receipts exist.
+No official contest outcome or placement is claimed.

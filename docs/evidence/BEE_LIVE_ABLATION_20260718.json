@@ -1,0 +1,34 @@
+{
+  "op": "bee.ablation",
+  "ok": true,
+  "observed": "2026-07-18",
+  "model": "gpt-5.6-sol",
+  "claim_status": "observed_comparison_not_generalized",
+  "protocol": {
+    "cases": 4,
+    "passes_per_case": 1,
+    "frozen_before_run": true,
+    "baseline": "keyword wound detector",
+    "live": "strict-schema Bee contest runtime"
+  },
+  "baseline_mean_recall": 0.375,
+  "live_mean_recall": 1.0,
+  "baseline": [
+    {"category_recall": 0.5, "found": ["scope_gap"], "specific_test_rate": 0.0},
+    {"category_recall": 1.0, "found": ["causal_leap"], "specific_test_rate": 0.0},
+    {"category_recall": 0.0, "found": [], "specific_test_rate": 0.0},
+    {"category_recall": 0.0, "found": [], "specific_test_rate": 0.0}
+  ],
+  "live": [
+    {"category_recall": 1.0, "found": ["measurement_gap", "missing_evidence", "scope_gap"], "specific_test_rate": 0.6666666666666666},
+    {"category_recall": 1.0, "found": ["causal_leap", "missing_evidence"], "specific_test_rate": 1.0},
+    {"category_recall": 1.0, "found": ["missing_evidence"], "specific_test_rate": 1.0},
+    {"category_recall": 1.0, "found": ["contradiction"], "specific_test_rate": 1.0}
+  ],
+  "limitations": [
+    "One pass per case does not establish run-to-run stability.",
+    "The four synthetic fixtures do not establish general software-claim quality.",
+    "Category recall rewards expected wounds and does not penalize every extra wound.",
+    "The comparison supports this frozen contract only."
+  ]
+}

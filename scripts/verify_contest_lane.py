@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -75,7 +74,49 @@ def boundary_scan() -> dict:
     return {"name": "production_import_boundary", "ok": not forbidden, "files_scanned": len(code_files), "findings": forbidden}
 
 
+def live_bee_receipts(root: Path = ROOT) -> dict:
+    evidence = root / "docs" / "evidence"
+    ablation_path = evidence / "BEE_LIVE_ABLATION_20260718.json"
+    claim_path = evidence / "BEE_LIVE_CLAIM_RECEIPT_20260718.json"
+    errors = []
+
+    def load(path: Path, missing: str) -> dict:
+        if not path.is_file():
+            errors.append(missing)
+            return {}
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            errors.append(f"{missing.removesuffix('_missing')}_invalid_json")
+            return {}
+        return value if isinstance(value, dict) else {}
+
+    ablation = load(ablation_path, "live_ablation_receipt_missing")
+    claim = load(claim_path, "live_claim_receipt_missing")
+    if ablation and not (
+        ablation.get("op") == "bee.ablation"
+        and ablation.get("ok") is True
+        and ablation.get("model") == "gpt-5.6-sol"
+        and ablation.get("claim_status") == "observed_comparison_not_generalized"
+    ):
+        errors.append("live_ablation_receipt_contract_failed")
+    if claim and not (
+        claim.get("op") == "bee.claim_hunt"
+        and claim.get("ok") is True
+        and claim.get("model") == "gpt-5.6-sol"
+        and claim.get("kill_test", {}).get("outcome") == "survived"
+    ):
+        errors.append("live_claim_receipt_contract_failed")
+    return {
+        "name": "bee_live_receipts",
+        "ok": not errors,
+        "errors": errors,
+        "metrics": {"receipts_expected": 2, "receipts_valid": 2 - len(errors)},
+    }
+
+
 def main() -> int:
+    live_receipts = live_bee_receipts()
     checks = [
         run("shared_tests", [sys.executable, "-m", "pytest", "-q", "tests"]),
         run("bee_tests", [sys.executable, "-m", "pytest", "-q", "editions/bee-contest/tests"]),
@@ -84,6 +125,7 @@ def main() -> int:
         run("garage_judge", [sys.executable, "editions/agent-garage-contest/scripts/judge_test.py"]),
         run("bee_baseline", [sys.executable, "editions/bee-contest/scripts/ablation.py", "--baseline-only"]),
         run("garage_baseline", [sys.executable, "editions/agent-garage-contest/scripts/ablation.py", "--baseline-only"]),
+        live_receipts,
         secret_scan(),
         boundary_scan(),
     ]
@@ -92,11 +134,11 @@ def main() -> int:
         "op": "contest_lane.verify",
         "ok": ok,
         "actions": [check["name"] for check in checks if check["ok"]],
-        "skips": ["live_gpt_5_6_unrun"] if not os.environ.get("OPENAI_API_KEY") else [],
+        "skips": [] if live_receipts["ok"] else ["live_gpt_5_6_unrun"],
         "errors": [check["name"] for check in checks if not check["ok"]],
         "metrics": {"checks": len(checks), "passed": sum(1 for check in checks if check["ok"])},
         "checks": checks,
-        "next": "supply_OPENAI_API_KEY_and_run_live_ablations" if not os.environ.get("OPENAI_API_KEY") else "run_live_ablations",
+        "next": "publish_public_artifacts" if live_receipts["ok"] else "record_kill_tested_live_receipts",
     }
     print(json.dumps(payload, indent=2))
     return 0 if ok else 1

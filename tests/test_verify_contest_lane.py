@@ -3,7 +3,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from scripts.verify_contest_lane import secret_scan
+from scripts.verify_contest_lane import live_bee_receipts, secret_scan
 
 
 def run_git(root: Path, *args: str) -> None:
@@ -39,3 +39,35 @@ def test_secret_scan_rejects_unignored_release_candidate(tmp_path: Path) -> None
 
     assert result["ok"] is False
     assert result["findings"] == [{"kind": "openai_key", "path": "exposed.txt"}]
+
+
+def test_live_bee_receipts_require_both_scoped_observations(tmp_path: Path) -> None:
+    evidence = tmp_path / "docs" / "evidence"
+    evidence.mkdir(parents=True)
+    (evidence / "BEE_LIVE_ABLATION_20260718.json").write_text(
+        '{"op":"bee.ablation","ok":true,"model":"gpt-5.6-sol","claim_status":"observed_comparison_not_generalized"}',
+        encoding="utf-8",
+    )
+
+    result = live_bee_receipts(tmp_path)
+
+    assert result["ok"] is False
+    assert "live_claim_receipt_missing" in result["errors"]
+
+
+def test_live_bee_receipts_accept_kill_tested_scoped_result(tmp_path: Path) -> None:
+    evidence = tmp_path / "docs" / "evidence"
+    evidence.mkdir(parents=True)
+    (evidence / "BEE_LIVE_ABLATION_20260718.json").write_text(
+        '{"op":"bee.ablation","ok":true,"model":"gpt-5.6-sol","claim_status":"observed_comparison_not_generalized"}',
+        encoding="utf-8",
+    )
+    (evidence / "BEE_LIVE_CLAIM_RECEIPT_20260718.json").write_text(
+        '{"op":"bee.claim_hunt","ok":true,"model":"gpt-5.6-sol","kill_test":{"outcome":"survived"}}',
+        encoding="utf-8",
+    )
+
+    result = live_bee_receipts(tmp_path)
+
+    assert result["ok"] is True
+    assert result["errors"] == []

@@ -51,6 +51,8 @@ The latest local receipt is 9/9 gates passed: shared request-contract tests,
 edition tests in separate interpreters, clean-start judge probes, honest
 baseline ablations, secret scanning, and production-import isolation.
 
+Public repository: <https://github.com/CREATEDCHARACTR/tfb-openai-build-week-2026>
+
 ## Contest artifacts
 
 - selection: `docs/selection/CANDIDATE_MATRIX.md`;
@@ -61,6 +63,6 @@ baseline ablations, secret scanning, and production-import isolation.
 - audible demo videos: `videos/*/renders/*.mp4`.
 
 “Primary” and “runner-up” are the internal entry ranking, not an asserted
-official placement. Live GPT-5.6 execution, public URLs, YouTube URLs, and the
-required Codex `/feedback` session ID remain release gates until their receipts
-exist.
+official placement. The Bee live comparison is a single frozen synthetic run,
+not a generalized quality claim. YouTube publication remains a release gate
+until its receipt exists.

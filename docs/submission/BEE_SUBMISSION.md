@@ -24,10 +24,12 @@ wounded, what test comes next, and what decision still belongs to a human.
 
 The model is doing material work, not decorating a deterministic checker:
 claim decomposition, evidence-to-clause reasoning, and claim-specific test
-design. A deliberately boring keyword baseline reaches only 0.375 mean wound-
-category recall on the included fixtures and produces no specific reality test.
-A live comparison has not been run in this environment. It is required before
-release, and this copy must be reconciled to its observed result.
+design. On one frozen four-case synthetic run, a deliberately boring keyword
+baseline reached 0.375 mean expected-category recall and produced no specific
+reality test. GPT-5.6 Sol reached 1.0 mean expected-category recall and caught
+the planted contradiction. This is an observed lab comparison, not evidence of
+general superiority or run-to-run stability; the public receipt names those
+limits.
 
 Codex built this isolated contest edition end to end: the loopback application,
 strict GPT-5.6 schema, local validator, clean-start judge path, adversarial
@@ -49,9 +51,18 @@ secrets are excluded.
 
 ## Release gates
 
-- [ ] API-key-backed arbitrary-claim run recorded from a clean checkout
-- [ ] live GPT-5.6-versus-baseline ablation recorded without overclaim
-- [ ] public repository URL inserted
+- [x] API-key-backed arbitrary-claim run recorded from a clean checkout
+- [x] live GPT-5.6-versus-baseline ablation recorded without overclaim
+- [x] public repository URL inserted
 - [ ] public YouTube URL with audio inserted
-- [ ] primary Codex `/feedback` session ID inserted
-- [ ] five-developer blind review completed or omission disclosed
+- [x] primary Codex `/feedback` session ID inserted
+- [x] five-developer blind review completed or omission disclosed
+
+Public source: <https://github.com/CREATEDCHARACTR/tfb-openai-build-week-2026>
+
+Primary Codex build session: `019f7481-bf71-71e3-a3bd-d63bbb9814b6`
+
+Blind-review disclosure: no five-developer outside cohort was completed before
+release preparation. Local TFBthumb, Honey, adversarial, and clean-start checks
+are reported as internal verification only and do not substitute for that
+cohort.
