@@ -24,18 +24,32 @@ def run(name: str, argv: list[str]) -> dict:
     }
 
 
-def secret_scan() -> dict:
+def release_candidates(root: Path) -> list[Path]:
+    completed = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    )
+    return [root / value.decode("utf-8") for value in completed.stdout.split(b"\0") if value]
+
+
+def secret_scan(root: Path = ROOT) -> dict:
     patterns = {
         "openai_key": re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"),
         "github_token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
         "supabase_secret": re.compile(r"\bsb_secret_[A-Za-z0-9]{20,}\b"),
         "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     }
-    ignored = {".git", ".venv-video", "__pycache__", ".pytest_cache", "renders", "transcribe-tmp"}
     findings = []
     scanned = 0
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or any(part in ignored for part in path.parts):
+    try:
+        candidates = release_candidates(root)
+    except subprocess.CalledProcessError:
+        return {"name": "secret_scan", "ok": False, "files_scanned": 0,
+                "findings": [{"kind": "scanner_error", "path": "."}]}
+    for path in candidates:
+        if not path.is_file():
             continue
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".wav", ".mp3", ".mp4", ".bin", ".onnx"}:
             continue
@@ -46,7 +60,7 @@ def secret_scan() -> dict:
         scanned += 1
         for kind, pattern in patterns.items():
             if pattern.search(text):
-                findings.append({"kind": kind, "path": str(path.relative_to(ROOT))})
+                findings.append({"kind": kind, "path": str(path.relative_to(root))})
     return {"name": "secret_scan", "ok": not findings, "files_scanned": scanned, "findings": findings}
 
 

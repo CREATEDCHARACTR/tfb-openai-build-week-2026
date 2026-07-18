@@ -1,0 +1,16 @@
+{
+  "name": "tfb-bee-explore-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "screen": "node scripts/screen-model.mjs",
+    "deploy:disabled": "wrangler deploy",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "4.112.0"
+  }
+}

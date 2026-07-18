@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tfb-bee-explore",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-07-18",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "vars": {
+    "ANALYZE_ENABLED": "false",
+    "MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "ALLOWED_ORIGINS": "https://projecttfb.com,https://www.projecttfb.com"
+  },
+  "ratelimits": [
+    {
+      "name": "PER_USER_RATE_LIMITER",
+      "namespace_id": "8472101",
+      "simple": { "limit": 6, "period": 60 }
+    },
+    {
+      "name": "GLOBAL_RATE_LIMITER",
+      "namespace_id": "8472102",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": false }
+}
