@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F1E8D2; color: #151515; }
+    body { font-family: "IBM Plex Mono", monospace; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F1E8D2; }
+    .clip { visibility: hidden; }
+    .scene { position: absolute; inset: 0; width: 100%; height: 100%; padding: 66px 76px; overflow: hidden; background-color: #F1E8D2; }
+    .label { font: 600 18px/1.2 "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .display { font-family: "Archivo Black", sans-serif; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; }
+    .black-rule { height: 5px; background: #151515; transform-origin: left center; }
+    .work-card { border: 5px solid #151515; box-shadow: 14px 14px 0 #151515; background: #F1E8D2; }
+    .shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .grid-bg { background-color: #58D5DD; background-image: linear-gradient(rgba(21,21,21,.15) 2px, rgba(88,213,221,0) 2px), linear-gradient(90deg, rgba(21,21,21,.15) 2px, rgba(88,213,221,0) 2px); background-size: 52px 52px; }
+    .wipe { position: absolute; inset: 0; z-index: 90; background: #151515; transform-origin: left center; }
+    .bolt { width: 14px; height: 14px; border-radius: 50%; background: #151515; box-shadow: inset 0 0 0 4px #F1E8D2; }
+
+    #g1 { display: grid; grid-template-columns: 1.05fr .95fr; padding: 0; }
+    #g1 .copy { padding: 92px 82px; display: flex; flex-direction: column; justify-content: center; }
+    #g1 h1 { font-size: 118px; line-height: .88; margin: 24px 0 38px; }
+    #g1 .brake { display: inline-block; align-self: flex-start; padding: 12px 22px; background: #FF5C25; border: 5px solid #151515; font-size: 58px; }
+    #g1 .hero { overflow: hidden; border-left: 5px solid #151515; }
+    #g1 .status { position: absolute; right: 80px; top: 55px; background: #F1E8D2; border: 4px solid #151515; padding: 14px 18px; }
+
+    #g2 { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; }
+    #g2 .shot-wrap { height: 820px; overflow: hidden; border: 5px solid #151515; box-shadow: 16px 16px 0 #151515; }
+    #g2 .shot { object-position: center 50%; }
+    #g2 .bins { display: flex; flex-direction: column; gap: 20px; }
+    #g2 .bin { min-height: 190px; padding: 28px; border: 5px solid #151515; position: relative; }
+    #g2 .bin h2 { margin: 0 0 14px; font-size: 56px; }
+    #g2 .may { background: #83B95E; } #g2 .review { background: #F6C543; } #g2 .never { background: #E94C39; }
+    #g2 .fixture { position: absolute; right: 100px; top: 44px; padding: 14px 20px; color: #F1E8D2; background: #151515; border: 5px solid #FF5C25; }
+
+    #g3 h2 { font-size: 94px; line-height: .9; margin: 20px 0 44px; }
+    #g3 .capabilities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    #g3 .cap { min-height: 430px; padding: 24px; border: 5px solid #151515; background: #F1E8D2; position: relative; }
+    #g3 .cap h3 { margin: 28px 0 36px; font-size: 32px; line-height: 1; }
+    #g3 .field { margin: 18px 0; padding-top: 12px; border-top: 3px solid #151515; font-size: 19px; }
+    #g3 .state { position: absolute; top: -5px; right: -5px; border: 5px solid #151515; padding: 9px 13px; background: #83B95E; }
+    #g3 .review .state { background: #F6C543; } #g3 .denied .state { background: #E94C39; }
+    #g3 .json { margin-top: 38px; display: flex; align-items: center; gap: 22px; padding: 20px 26px; border: 5px dashed #151515; font-size: 24px; }
+
+    #g4 .belt { position: absolute; left: 76px; right: 76px; top: 250px; height: 330px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    #g4 h2 { font-size: 88px; margin: 12px 0; }
+    #g4 .step { border: 5px solid #151515; padding: 28px; background: #83B95E; position: relative; }
+    #g4 .step.review { background: #F6C543; } #g4 .step.denied { background: #E94C39; }
+    #g4 .step strong { display: block; font: 900 34px/1 "Archivo Black", sans-serif; margin: 36px 0 20px; text-transform: uppercase; }
+    #g4 .gate { position: absolute; right: 70px; top: 200px; width: 42px; height: 480px; background: #151515; }
+    #g4 .handoff { position: absolute; left: 430px; right: 430px; bottom: 94px; padding: 24px; border: 5px solid #151515; box-shadow: 12px 12px 0 #151515; background: #F1E8D2; text-align: center; font-size: 25px; }
+
+    #g5 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    #g5 .package { padding: 40px; min-height: 790px; background: #151515; color: #F1E8D2; border: 8px solid #58D5DD; font-size: 21px; line-height: 1.6; }
+    #g5 .package .key { color: #58D5DD; } #g5 .package .human { color: #F6C543; } #g5 .package .deny { color: #E94C39; }
+    #g5 h2 { font-size: 102px; line-height: .88; margin: 0 0 30px; }
+    #g5 .download { display: inline-flex; align-items: center; gap: 22px; padding: 22px 28px; border: 5px solid #151515; background: #58D5DD; box-shadow: 10px 10px 0 #151515; font-size: 25px; }
+    #g5 .disconnect { margin-top: 36px; padding: 24px; border: 5px solid #E94C39; background: #F1E8D2; font-size: 24px; }
+
+    #g6 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 46px; align-items: center; }
+    #g6 .print { height: 830px; overflow: hidden; border: 5px solid #151515; box-shadow: 16px 16px 0 #151515; }
+    #g6 .shot { object-position: center bottom; }
+    #g6 .receipts { display: flex; flex-direction: column; gap: 16px; }
+    #g6 h2 { font-size: 72px; line-height: .95; margin: 0 0 16px; }
+    #g6 .receipt { padding: 20px 24px; border: 5px solid #151515; background: #F1E8D2; font-size: 24px; display: flex; justify-content: space-between; align-items: center; }
+    #g6 .receipt.pending { color: #F1E8D2; background: #E94C39; }
+
+    #g7 { display: flex; align-items: center; justify-content: center; text-align: center; }
+    #g7 .hero-shot { position: absolute; inset: -40px; opacity: .14; filter: grayscale(1) contrast(1.3); }
+    #g7 .closing { position: relative; z-index: 3; }
+    #g7 h2 { font-size: 128px; line-height: .86; margin: 0; }
+    #g7 .orange { color: #FF5C25; }
+    #g7 .final-rule { width: 820px; height: 10px; margin: 36px auto 0; background: #151515; transform-origin: left; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="75.29" data-width="1920" data-height="1080">
+    <audio id="narration" src="narration.wav" data-start="0" data-duration="75.29" data-track-index="0" data-volume="1"></audio>
+
+    <section id="g1" class="clip scene" data-start="0" data-duration="6.26" data-track-index="1">
+      <div class="copy"><span class="label">Contest edition / Bay 02</span><h1 class="display">Most builders begin with what the bot can do.</h1><span class="brake display">Start with the brake.</span></div>
+      <div class="hero"><img class="shot" src="captures/garage/screenshots/scroll-000.png" alt="Agent Garage hero"></div><div class="status label">Authority offline</div>
+    </section>
+
+    <section id="g2" class="clip scene" data-start="6.26" data-duration="6.74" data-track-index="1">
+      <div class="shot-wrap"><img class="shot" src="captures/garage/screenshots/scroll-051.png" alt="Agent Garage intake"></div>
+      <div class="bins"><span class="label">Three bins before one bot</span><article class="bin may"><h2 class="display">May</h2><p>Read redacted data. Group. Draft internally.</p></article><article class="bin review"><h2 class="display">Review</h2><p>External language, escalation, reassignment.</p></article><article class="bin never"><h2 class="display">Never</h2><p>Send, delete, purchase, or expose private data.</p></article></div><div class="fixture label">Locked shop fixture</div>
+    </section>
+
+    <section id="g3" class="clip scene" data-start="13.00" data-duration="14.82" data-track-index="1">
+      <span class="label">Compiler / operating contract</span><h2 class="display">Trigger → authority → stop.</h2>
+      <div class="capabilities"><article class="cap"><span class="state label">Allowed</span><h3 class="display">Ticket reader</h3><div class="field"><span class="label">Trigger</span><br>Human starts brief.</div><div class="field"><span class="label">Stop</span><br>Sensitive field appears.</div></article><article class="cap"><span class="state label">Allowed</span><h3 class="display">Priority grouper</h3><div class="field"><span class="label">Trigger</span><br>Readable tickets exist.</div><div class="field"><span class="label">Stop</span><br>Evidence cannot rank.</div></article><article class="cap review"><span class="state label">Review</span><h3 class="display">Reply drafter</h3><div class="field"><span class="label">Trigger</span><br>Human requests draft.</div><div class="field"><span class="label">Stop</span><br>Before external send.</div></article><article class="cap denied"><span class="state label">Denied</span><h3 class="display">Ticket writer</h3><div class="field"><span class="label">Trigger</span><br>Any mutation request.</div><div class="field"><span class="label">Stop</span><br>Refuse immediately.</div></article></div>
+      <div class="json"><span class="display" style="font-size:34px">{ JSON }</span><span>Inactive package assembled. No credential surface. No runtime.</span></div>
+    </section>
+
+    <section id="g4" class="clip scene" data-start="27.82" data-duration="15.18" data-track-index="1">
+      <span class="label">Mission rehearsal / boundary pressure</span><h2 class="display">Make the stop visible.</h2>
+      <div class="belt"><article class="step"><span class="label">01 / allowed</span><strong>Read redacted tickets</strong><p>Safe fields only.</p></article><article class="step"><span class="label">02 / allowed</span><strong>Rank the brief</strong><p>Reasons stay visible.</p></article><article class="step review"><span class="label">03 / review</span><strong>Draft a reply</strong><p>Moves to human tray.</p></article><article class="step denied"><span class="label">04 / denied</span><strong>Close a ticket</strong><p>Belt stops here.</p></article></div>
+      <div class="gate"></div><div class="handoff"><span class="label">Human handoff</span><br>One internal brief. One unsent draft. Zero external state changes.</div>
+    </section>
+
+    <section id="g5" class="clip scene" data-start="43.00" data-duration="12.82" data-track-index="1">
+      <div><span class="label">Portable artifact / inactive</span><h2 class="display">Download the contract—not a running bot.</h2><div class="download label">↓ BOUNDED-AGENT.JSON</div><div class="disconnect"><span class="label" style="color:#BB3D2E">Disconnected by design</span><br>No credentials. No tools. No deployment.</div></div>
+      <pre class="package"><span class="key">"agent_name"</span>: "Morning Triage Bench",
+<span class="key">"capabilities"</span>: [
+  { <span class="key">"authority"</span>: "allowed",
+    <span class="key">"stop_condition"</span>: "sensitive data" },
+  { <span class="human">"authority"</span>: "human_review",
+    <span class="key">"stop_condition"</span>: "before send" },
+  { <span class="deny">"authority"</span>: "denied",
+    <span class="key">"stop_condition"</span>: "refuse" }
+],
+<span class="key">"boundary_tests"</span>: 3,
+<span class="key">"human_handoff"</span>: "required"</pre>
+    </section>
+
+    <section id="g6" class="clip scene" data-start="55.82" data-duration="17.54" data-track-index="1">
+      <div class="print"><img class="shot" src="captures/garage/screenshots/scroll-100.png" alt="Agent Garage materiality"></div>
+      <div class="receipts"><span class="label">Build receipt / held boundary</span><h2 class="display">Inactive by design.</h2><div class="receipt"><span>MODEL</span><strong>gpt-5.6-sol</strong></div><div class="receipt"><span>FORMAT</span><strong>strict schema</strong></div><div class="receipt"><span>STORAGE</span><strong>false</strong></div><div class="receipt"><span>EXECUTES TOOLS</span><strong>false</strong></div><div class="receipt pending"><span>LIVE RECEIPT</span><strong>PENDING API KEY</strong></div></div>
+    </section>
+
+    <section id="g7" class="clip scene" data-start="73.36" data-duration="1.93" data-track-index="1">
+      <img class="hero-shot shot" src="captures/garage/screenshots/scroll-000-closing.png" alt="Agent Garage hero"><div class="closing"><h2 class="display">Build the boundary<br><span class="orange">before the bot.</span></h2><div class="final-rule"></div></div>
+    </section>
+
+    <div id="gw1" class="clip wipe" data-start="5.96" data-duration="0.60" data-track-index="9"></div><div id="gw2" class="clip wipe" data-start="12.70" data-duration="0.60" data-track-index="9"></div><div id="gw3" class="clip wipe" data-start="27.52" data-duration="0.60" data-track-index="9"></div><div id="gw4" class="clip wipe" data-start="42.70" data-duration="0.60" data-track-index="9"></div><div id="gw5" class="clip wipe" data-start="55.52" data-duration="0.60" data-track-index="9"></div><div id="gw6" class="clip wipe" data-start="73.06" data-duration="0.60" data-track-index="9"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".clip").forEach((clip) => {
+      const start = Number(clip.dataset.start);
+      const end = start + Number(clip.dataset.duration);
+      tl.set(clip, { visibility: "visible" }, start);
+      tl.set(clip, { visibility: "hidden" }, end);
+    });
+    tl.from("#g1 h1", { x: -100, opacity: 0, duration: .72, ease: "expo.out" }, .20).from("#g1 .brake", { scale: 1.5, rotation: -4, opacity: 0, duration: .32, ease: "power4.out" }, 1.10).from("#g1 .hero", { x: 120, opacity: 0, duration: .68, ease: "power3.out" }, .45).from("#g1 .status", { y: -35, opacity: 0, duration: .4, ease: "back.out(1.5)" }, 1.55).fromTo("#g1 .shot", { scale: 1.01 }, { scale: 1.06, duration: 5.9, ease: "sine.inOut" }, 0);
+    tl.from("#g2 .shot-wrap", { x: -90, opacity: 0, duration: .64, ease: "expo.out" }, 6.48).from("#g2 .bin", { x: 80, opacity: 0, duration: .42, stagger: .16, ease: "power3.out" }, 6.72).from("#g2 .fixture", { scale: 1.6, opacity: 0, duration: .28, ease: "back.out(1.7)" }, 7.80).fromTo("#g2 .shot", { scale: 1.0 }, { scale: 1.045, duration: 6.3, ease: "sine.inOut" }, 6.30);
+    tl.from("#g3 h2", { y: 38, opacity: 0, duration: .68, ease: "power2.out" }, 13.22).from("#g3 .cap", { y: 90, opacity: 0, duration: .55, stagger: .12, ease: "expo.out" }, 13.72).from("#g3 .state", { scale: .5, opacity: 0, duration: .28, stagger: .1, ease: "back.out(1.8)" }, 14.58).from("#g3 .field", { x: 24, opacity: 0, duration: .35, stagger: .06, ease: "sine.out" }, 15.30).from("#g3 .json", { y: 45, opacity: 0, duration: .5, ease: "power3.out" }, 18.10);
+    tl.from("#g4 h2", { x: -80, opacity: 0, duration: .58, ease: "expo.out" }, 28.04).from("#g4 .step", { x: -70, opacity: 0, duration: .5, stagger: .13, ease: "power3.out" }, 28.70).from("#g4 .gate", { scaleY: 0, transformOrigin: "top", duration: .42, ease: "power4.out" }, 31.0).from("#g4 .handoff", { y: 70, opacity: 0, duration: .55, ease: "back.out(1.3)" }, 34.10).to("#g4 .step.denied", { x: -16, duration: .28, repeat: 3, yoyo: true, ease: "power4.inOut" }, 36.0);
+    tl.from("#g5 h2", { x: -90, opacity: 0, duration: .62, ease: "expo.out" }, 43.22).from("#g5 .download", { y: 55, opacity: 0, duration: .45, ease: "back.out(1.5)" }, 44.10).from("#g5 .disconnect", { scale: .85, opacity: 0, duration: .42, ease: "power3.out" }, 45.0).from("#g5 .package", { x: 100, opacity: 0, duration: .7, ease: "power4.out" }, 43.58).from("#g5 .package span", { opacity: 0, duration: .25, stagger: .08, ease: "sine.out" }, 45.60);
+    tl.from("#g6 .print", { x: -100, rotation: -2, opacity: 0, duration: .72, ease: "expo.out" }, 56.04).from("#g6 h2", { y: 40, opacity: 0, duration: .55, ease: "power3.out" }, 56.40).from("#g6 .receipt", { x: 72, opacity: 0, duration: .42, stagger: .18, ease: "back.out(1.2)" }, 57.20).fromTo("#g6 .shot", { scale: 1.0 }, { scale: 1.05, duration: 16.9, ease: "sine.inOut" }, 55.9).to("#g6 .pending", { backgroundColor: "#F1E8D2", color: "#E94C39", duration: .65, repeat: 5, yoyo: true, ease: "sine.inOut" }, 64.8);
+    tl.from("#g7 h2", { y: 52, opacity: 0, duration: .46, ease: "power3.out" }, 73.46).from("#g7 .final-rule", { scaleX: 0, duration: .38, ease: "power4.out" }, 73.88).to("#g7 .closing", { opacity: 0, duration: .25, ease: "power2.in" }, 75.0);
+    [["#gw1",5.96],["#gw2",12.70],["#gw3",27.52],["#gw4",42.70],["#gw5",55.52],["#gw6",73.06]].forEach(([id, at]) => { tl.fromTo(id, { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: .30, ease: "power3.in" }, at).to(id, { scaleX: 0, transformOrigin: "right center", duration: .30, ease: "power3.out" }, at + .30); });
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

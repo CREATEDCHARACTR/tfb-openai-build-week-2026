@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Bee Contest Edition turns confident software claims into falsifiable reality tests.">
+  <title>Bee — Contest Edition</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="mast">
+    <a class="mark" href="#top" aria-label="Bee home"><span>B</span><i></i></a>
+    <p>OpenAI Build Week 2026 · Developer Tools</p>
+    <div class="mode" id="mode"><b></b><span>checking instrument</span></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">A reality-testing instrument</p>
+      <h1>Confidence is not<br><em>evidence.</em></h1>
+      <p class="lead">Bee turns a software claim into the smallest test that could prove it wrong—without erasing what the evidence actually supports.</p>
+      <a class="hero-cta" href="#work-title">Test a claim <span>↓</span></a>
+      <div class="hero-rule"><span>CLAIM</span><i></i><span>WOUND</span><i></i><span>REALITY TEST</span></div>
+    </section>
+
+    <section class="desk" aria-labelledby="work-title">
+      <div class="desk-head">
+        <div><p class="folio">SPECIMEN / NEW</p><h2 id="work-title">Put the claim on the table.</h2></div>
+        <button class="sample" id="sampleBtn" type="button">Load locked sample <span>↗</span></button>
+      </div>
+      <form id="claimForm">
+        <label for="claim">What are you claiming?</label>
+        <textarea id="claim" name="claim" maxlength="4000" required placeholder="Our coding agent healed the checkout bug and is ready for every repository."></textarea>
+        <label for="evidence">What evidence exists today?</label>
+        <textarea id="evidence" name="evidence" maxlength="8000" required placeholder="Name the tests, runs, comparisons, and limits you actually observed."></textarea>
+        <div class="form-foot">
+          <p>Nothing is stored here. Do not submit secrets or customer data.</p>
+          <button class="hunt" type="submit"><span>Hunt the claim</span><b aria-hidden="true">→</b></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite">
+      <div class="scanline" aria-hidden="true"></div>
+      <div class="result-head">
+        <div><p class="folio" id="resultMode">SPECIMEN / ANALYSIS</p><h2 id="summary"></h2></div>
+        <div class="seal"><small>CONTENT RECEIPT</small><code id="receipt"></code></div>
+      </div>
+      <div class="claim-parts" id="claimParts"></div>
+      <div class="wounds" id="wounds"></div>
+      <div class="survivor-grid">
+        <article><p class="eyebrow">What survived</p><ul id="survivors"></ul></article>
+        <article class="next"><p class="eyebrow">Next honest move</p><p id="nextAction"></p></article>
+      </div>
+      <p class="authority" id="authority"></p>
+    </section>
+
+    <section class="method">
+      <p class="eyebrow">Why GPT-5.6 is material</p>
+      <div class="method-grid">
+        <article><span>01</span><h3>Separate</h3><p>Decompose a confident sentence into independently testable clauses.</p></article>
+        <article><span>02</span><h3>Preserve</h3><p>Keep supported evidence visible instead of flattening everything into criticism.</p></article>
+        <article><span>03</span><h3>Falsify</h3><p>Design the smallest claim-specific test that distinguishes truth from the boring explanation.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Bee · Contest Edition</span><p>Finds wounds. Never certifies truth. The human owns disposition.</p></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

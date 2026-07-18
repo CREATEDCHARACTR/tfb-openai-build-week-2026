@@ -1,0 +1,30 @@
+OpenAI Build Week 2026 · Developer Tools
+sample mode · key absent
+A reality-testing instrument
+Confidence is not
+evidence.
+Bee turns a software claim into the smallest test that could prove it wrong—without erasing what the evidence actually supports.
+Test a claim
+CLAIM
+WOUND
+REALITY TEST
+SPECIMEN / NEW
+Put the claim on the table.
+Load locked sample
+What are you claiming?
+What evidence exists today?
+Nothing is stored here. Do not submit secrets or customer data.
+Hunt the claim
+SPECIMEN / ANALYSIS
+CONTENT RECEIPT
+What survived
+Next honest move
+Why GPT-5.6 is material
+Separate
+Decompose a confident sentence into independently testable clauses.
+Preserve
+Keep supported evidence visible instead of flattening everything into criticism.
+Falsify
+Design the smallest claim-specific test that distinguishes truth from the boring explanation.
+Bee · Contest Edition
+Finds wounds. Never certifies truth. The human owns disposition.

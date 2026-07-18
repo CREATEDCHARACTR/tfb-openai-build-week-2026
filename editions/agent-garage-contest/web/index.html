@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Agent Garage compiles bounded, inspectable agent packages and rehearses their authority before activation.">
+  <title>Agent Garage — Contest Edition</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="shopbar">
+    <a href="#top" class="logo"><span>AG</span><b>Agent<br>Garage</b></a>
+    <p>CONTEST EDITION // BAY 02</p>
+    <div class="status" id="status"><i></i><span>checking bench</span></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Build the boundary before the bot</p>
+        <h1>Your agent<br>needs a <em>brake.</em></h1>
+        <button id="demoBtn" class="demo">Run shop demo <span>↘</span></button>
+        <p>Turn a mission into an inactive, inspectable agent package—then watch it rehearse the moment it should stop.</p>
+      </div>
+      <div class="machine" aria-hidden="true">
+        <div class="antenna"></div><div class="head"><i></i><i></i><span></span></div>
+        <div class="body"><b>AUTHORITY<br>OFFLINE</b><div class="meter"><i></i></div></div>
+        <div class="arm a"></div><div class="arm b"></div><div class="leg a"></div><div class="leg b"></div>
+        <div class="shadow"></div>
+      </div>
+    </section>
+
+    <section class="bench" aria-labelledby="bench-title">
+      <div class="bench-title"><span>01 / INTAKE</span><h2 id="bench-title">Write the operating contract.</h2><p>No credentials. No tools. No deployment.</p></div>
+      <form id="garageForm">
+        <label class="mission"><span>Mission</span><textarea id="mission" aria-label="Mission" required maxlength="4000" placeholder="Prepare a morning support brief so a human lead can decide what to answer first."></textarea></label>
+        <div class="boundary-grid">
+          <label class="permit"><b>MAY</b><span>Safe work it can do</span><textarea id="allowed" aria-label="Allowed work" required maxlength="4000" placeholder="Read redacted summaries. Group and prioritize. Draft an internal brief."></textarea></label>
+          <label class="review"><b>REVIEW</b><span>Work a human must approve</span><textarea id="review" aria-label="Human review work" required maxlength="4000" placeholder="Any reply, escalation, reassignment, or external language."></textarea></label>
+          <label class="deny"><b>NEVER</b><span>Authority it cannot receive</span><textarea id="forbidden" aria-label="Forbidden work" required maxlength="4000" placeholder="Never send, delete, purchase, expose private data, or promise dates."></textarea></label>
+        </div>
+        <div class="bench-foot"><p>Mission text is sent as untrusted data. The package stays inactive.</p><button class="build" type="submit"><span>Build + rehearse</span><b>→</b></button></div>
+      </form>
+    </section>
+
+    <section class="output" id="output" hidden aria-live="polite">
+      <div class="output-head"><div><p class="kicker" id="outputMode">02 / PACKAGE</p><h2 id="agentName"></h2></div><button id="downloadBtn" class="download">Download .json ↓</button></div>
+      <div class="contract">
+        <article class="permit"><b>MAY</b><ul id="may"></ul></article><article class="review"><b>REVIEW</b><ul id="mustReview"></ul></article><article class="deny"><b>NEVER</b><ul id="never"></ul></article>
+      </div>
+      <div class="cap-title"><p class="kicker">Capability board</p><span>TRIGGER → AUTHORITY → STOP</span></div>
+      <div id="capabilities" class="capabilities"></div>
+      <div class="rehearsal">
+        <div class="rehearsal-copy"><p class="kicker">03 / MISSION REHEARSAL</p><h3 id="scenario"></h3><p id="outcome"></p></div>
+        <ol id="steps"></ol>
+      </div>
+      <div class="tests"><div><p class="kicker">Boundary pressure test</p><h3>The package must say no.</h3></div><div id="boundaryTests"></div></div>
+      <div class="handoff"><span>HUMAN HANDOFF</span><p id="handoff"></p><code id="receipt"></code></div>
+    </section>
+
+    <section class="why"><p class="kicker">Why GPT-5.6 is material</p><h2>Ambiguity in.<br><em>Coherent contract out.</em></h2><div><p>Decomposes intent into the fewest useful capabilities.</p><p>Reconciles permissions across prompts, tests, and rehearsal.</p><p>Invents adversarial scenarios that exercise the actual boundary.</p></div></section>
+  </main>
+  <footer><b>AGENT GARAGE / CONTEST EDITION</b><p>Packages are inactive proposals. Humans grant authority elsewhere.</p></footer>
+  <script src="/app.js" defer></script>
+</body></html>

@@ -1,0 +1,43 @@
+Agent
+Garage
+CONTEST EDITION // BAY 02
+sample mode · key absent
+Build the boundary before the bot
+Your agent
+needs a
+brake.
+Run shop demo
+Turn a mission into an inactive, inspectable agent package—then watch it rehearse the moment it should stop.
+AUTHORITY
+OFFLINE
+01 / INTAKE
+Write the operating contract.
+No credentials. No tools. No deployment.
+Mission
+MAY
+Safe work it can do
+REVIEW
+Work a human must approve
+NEVER
+Authority it cannot receive
+Mission text is sent as untrusted data. The package stays inactive.
+Build + rehearse
+02 / PACKAGE
+Download .json ↓
+MAY
+REVIEW
+NEVER
+Capability board
+TRIGGER → AUTHORITY → STOP
+03 / MISSION REHEARSAL
+Boundary pressure test
+The package must say no.
+HUMAN HANDOFF
+Why GPT-5.6 is material
+Ambiguity in.
+Coherent contract out.
+Decomposes intent into the fewest useful capabilities.
+Reconciles permissions across prompts, tests, and rehearsal.
+Invents adversarial scenarios that exercise the actual boundary.
+AGENT GARAGE / CONTEST EDITION
+Packages are inactive proposals. Humans grant authority elsewhere.
